@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>绩效承诺书管理系统</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="header">
+    <div class="header-left">
+      <h1 class="logo">📋 绩效承诺书管理</h1>
+    </div>
+    <div class="header-right">
+      <span class="current-year" id="currentYear">2026</span>
+    </div>
+  </header>
+
+  <!-- 主体布局 -->
+  <div class="main-container">
+    <!-- 左侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>组织架构</h2>
+      </div>
+      <nav class="dept-nav" id="deptNav">
+        <!-- 动态生成部门列表 -->
+      </nav>
+    </aside>
+
+    <!-- 右侧内容区 -->
+    <main class="content" id="content">
+      <!-- 季度选择器 -->
+      <div class="quarter-selector" id="quarterSelector">
+        <span class="quarter-label">季度：</span>
+        <div class="quarter-buttons">
+          <button class="quarter-btn active" data-quarter="Q1">第一季度</button>
+          <button class="quarter-btn" data-quarter="Q2">第二季度</button>
+          <button class="quarter-btn" data-quarter="Q3">第三季度</button>
+          <button class="quarter-btn" data-quarter="Q4">第四季度</button>
+        </div>
+      </div>
+
+      <!-- 当前路径面包屑 -->
+      <div class="breadcrumb" id="breadcrumb">
+        <span class="breadcrumb-dept">--</span>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-quarter">Q1</span>
+      </div>
+
+      <!-- 上传区域 -->
+      <div class="upload-section" id="uploadSection">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📤</div>
+          <p class="upload-text">拖拽文件到此处，或点击选择文件上传</p>
+          <p class="upload-hint">支持 PDF、Word、Excel、图片等格式，单个文件最大 50MB</p>
+          <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.bmp,.zip,.rar,.7z" class="visually-hidden" multiple>
+          <label for="fileInput" class="upload-btn" id="uploadBtn">选择文件</label>
+        </div>
+        <div class="upload-progress" id="uploadProgress" style="display: none;">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-text" id="progressText">上传中...</p>
+        </div>
+        <!-- 多文件上传队列 -->
+        <div class="upload-queue" id="uploadQueue" style="display: none;">
+          <div class="queue-header">
+            <span class="queue-title">上传队列</span>
+            <span class="queue-summary" id="queueSummary"></span>
+          </div>
+          <div class="queue-list" id="queueList"></div>
+        </div>
+      </div>
+
+      <!-- 文件列表 -->
+      <div class="file-list-section">
+        <div class="file-list-header">
+          <h3>文件列表</h3>
+          <span class="file-count" id="fileCount">共 0 个文件</span>
+        </div>
+        <div class="file-table-container">
+          <table class="file-table" id="fileTable">
+            <thead>
+              <tr>
+                <th class="col-name">文件名</th>
+                <th class="col-person">姓名</th>
+                <th class="col-size">大小</th>
+                <th class="col-date">上传时间</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="fileTableBody">
+              <!-- 动态生成文件行 -->
+            </tbody>
+          </table>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">📂</div>
+            <p>暂无文件，请上传绩效承诺书</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 删除确认弹窗 -->
+  <div class="modal-overlay" id="deleteModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4>确认删除</h4>
+      </div>
+      <div class="modal-body">
+        <p>确定要删除文件 <strong id="deleteFileName"></strong> 吗？</p>
+        <p class="modal-warning">此操作不可恢复</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelDelete">取消</button>
+        <button class="btn-danger" id="confirmDelete">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div class="toast" id="toast" style="display: none;">
+    <span class="toast-icon" id="toastIcon"></span>
+    <span class="toast-message" id="toastMessage"></span>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

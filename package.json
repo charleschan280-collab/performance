@@ -1,0 +1,17 @@
+{
+  "name": "performance-commitment-manager",
+  "version": "1.0.0",
+  "description": "绩效承诺书管理网站 - 按部门和季度管理绩效承诺书文件",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["performance", "commitment", "management"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "cors": "^2.8.5"
+  }
+}
